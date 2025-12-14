@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.A.C. - Mond Access Code</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0a2a, #000000);
+            color: #00ff9d;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            padding: 10px;
+        }
+        
+        .container {
+            max-width: 100%;
+            padding: 15px;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 15px;
+            background: rgba(0, 30, 60, 0.7);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #00ff9d;
+            box-shadow: 0 0 15px rgba(0, 255, 157, 0.3);
+        }
+        
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .header .subtitle {
+            color: #66ffcc;
+            font-size: 0.9rem;
+        }
+        
+        .status-bar {
+            background: rgba(0, 20, 40, 0.8);
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #0055ff;
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #00ff00;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .response-box {
+            background: rgba(0, 10, 30, 0.9);
+            border: 1px solid #0099ff;
+            border-radius: 10px;
+            padding: 15px;
+            min-height: 120px;
+            margin-bottom: 20px;
+            overflow-y: auto;
+            max-height: 300px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, #0055ff, #0099ff);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #00ff9d;
+            border: 1px solid #00ff9d;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 157, 0.4);
+        }
+        
+        .command-list {
+            background: rgba(0, 20, 40, 0.6);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            border: 1px solid #00aaff;
+        }
+        
+        .command-list h3 {
+            margin-bottom: 10px;
+            color: #66ffff;
+        }
+        
+        .command-item {
+            padding: 8px;
+            border-bottom: 1px solid rgba(0, 170, 255, 0.3);
+            font-size: 0.9rem;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            color: #66aaff;
+            font-size: 0.8rem;
+        }
+        
+        /* Touch-friendly sizes */
+        @media (max-width: 768px) {
+            .btn {
+                padding: 18px;
+                font-size: 1.1rem;
+            }
+            
+            .response-box {
+                min-height: 150px;
+            }
+        }
+        
+        /* Dark mode preference */
+        @media (prefers-color-scheme: light) {
+            body {
+                background: linear-gradient(135deg, #e0f7ff, #ffffff);
+                color: #0066cc;
+            }
+            
+            .header {
+                background: rgba(200, 230, 255, 0.9);
+                border-color: #0066cc;
+            }
+            
+            .response-box {
+                background: rgba(240, 248, 255, 0.9);
+                border-color: #0099ff;
+                color: #003366;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>M.A.C.</h1>
+            <div class="subtitle">Mond Access Code System</div>
+            <div class="subtitle">Mobile Assistant v1.0</div>
+        </div>
+        
+        <div class="status-bar">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div class="status-indicator"></div>
+                <span id="statusText">Tayari Kusikiliza</span>
+            </div>
+            <div id="timeDisplay">--:--</div>
+        </div>
+        
+        <div class="response-box" id="responseBox">
+            <div id="responseContent">
+                <strong>M.A.C.:</strong> Habari, ninaitwa M.A.C. (Mond Access Code).
+                Nipo tayari kukuhudumia. Gusa kitufe cha "Sema na M.A.C." au sema "Hello M.A.C." kuanza.
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn btn-primary" id="voiceBtn">
+                🎤 Sema na M.A.C.
+            </button>
+            
+            <button class="btn btn-secondary" id="typeBtn">
+                ✍️ Andika Amri
+            </button>
+            
+            <button class="btn btn-secondary" id="clearBtn">
+                🗑️ Futa Majibu
+            </button>
+        </div>
+        
+        <div class="command-list">
+            <h3>✅ Amri Unazoweza Kutumia:</h3>
+            <div class="command-item">"Habari" au "Hello M.A.C."</div>
+            <div class="command-item">"Saa ngapi?" au "Time"</div>
+            <div class="command-item">"Tarehe gani leo?"</div>
+            <div class="command-item">"Weka kumbukumbu [jambo]"</div>
+            <div class="command-item">"Hesabu [hesabu]"</div>
+            <div class="command-item">"Piga mwangwi [jina]"</div>
+            <div class="command-item">"Fungua Google"</div>
+            <div class="command-item">"M.A.C. usaidie"</div>
+        </div>
+        
+        <div class="footer">
+            M.A.C. v1.0 | Inafanya kazi kwenye simu yako yote<br>
+            Hakikisha umeomba ruhusa ya kutumika mikrophoni
+        </div>
+    </div>
+    
+    <!-- Modal ya kuandika amri -->
+    <div id="typeModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center;">
+        <div style="background: #001a33; padding: 20px; border-radius: 10px; width: 90%; max-width: 500px; border: 2px solid #00ff9d;">
+            <h3 style="color: #00ff9d; margin-bottom: 15px;">Andika Amri Hapa:</h3>
+            <textarea id="commandInput" style="width: 100%; height: 100px; background: #000; color: #00ff9d; border: 1px solid #0099ff; border-radius: 5px; padding: 10px; font-size: 16px;" placeholder="Andika amri yako hapa..."></textarea>
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <button id="submitCommand" style="flex: 1; padding: 12px; background: #0055ff; color: white; border: none; border-radius: 5px; font-size: 16px;">Tuma</button>
+                <button id="cancelCommand" style="flex: 1; padding: 12px; background: #666; color: white; border: none; border-radius: 5px; font-size: 16px;">Batilisha</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="mac.js"></script>
+</body>
+</html>
